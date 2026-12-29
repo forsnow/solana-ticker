@@ -1,0 +1,13 @@
+{
+  "name": "solana-ticker",
+  "version": "1.0.0",
+  "description": "Minimalist real-time BTC, ETH, and SOL price tracker.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

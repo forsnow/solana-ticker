@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SOL · BTC · ETH — Live Market Pulse</title>
+  <meta name="description" content="Minimalist real-time price display for Bitcoin (BTC), Ethereum (ETH), and Solana (SOL) with live 24h trajectories." />
+  <meta name="theme-color" content="#080a0d" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1015'/%3E%3Cpath d='M8 21.5L13.5 14l4.5 4.2L24 10' fill='none' stroke='%2322c58b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='10' r='2.4' fill='%23f3f5f8'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 14.5L7.5 9l3.5 3.2L17.5 5" />
+            <circle cx="17.5" cy="5" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div class="brand__text">
+          <h1 class="brand__title">MARKET PULSE</h1>
+          <span class="brand__domain">SOLANA.CLOUD.RUN</span>
+        </div>
+      </div>
+
+      <div class="topbar__controls">
+        <div class="status-badge" id="connection-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label">CONNECTING</span>
+        </div>
+
+        <div class="currency-switch" role="group" aria-label="Display currency">
+          <button type="button" class="currency-btn is-active" id="curr-usd" data-currency="USD">USD</button>
+          <button type="button" class="currency-btn" id="curr-cny" data-currency="CNY">CNY</button>
+        </div>
+
+        <button
+          type="button"
+          class="pause-btn"
+          id="pause-toggle"
+          aria-label="Pause live updates"
+          title="Pause / resume live ticks (Space)"
+        >
+          <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="8" y1="5" x2="8" y2="19" />
+            <line x1="16" y1="5" x2="16" y2="19" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <polygon points="7 5 19 12 7 19 7 5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="ticker-grid" id="ticker-grid" aria-label="Real-time cryptocurrency prices">
+      <!-- BTC -->
+      <article class="asset-card" data-symbol="BTC" id="card-btc">
+        <div class="card-head">
+          <div class="asset-id">
+            <span class="asset-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5h5.2a3.3 3.3 0 0 1 0 6.6H9V5Z" />
+                <path d="M9 11.6h6a3.5 3.5 0 0 1 0 7H9v-7Z" />
+                <path d="M11 3v2M14 3v2M11 18.6V21M14 18.6V21" />
+              </svg>
+            </span>
+            <div>
+              <div class="asset-symbol">BTC</div>
+              <div class="asset-name">Bitcoin</div>
+            </div>
+          </div>
+          <span class="delta-pill" data-field="pct">—</span>
+        </div>
+
+        <div class="price-block">
+          <div class="price-value" data-field="price">—</div>
+          <div class="price-sub">
+            <span class="price-change" data-field="change">—</span>
+            <span class="price-tag">24H</span>
+          </div>
+        </div>
+
+        <div class="spark-wrap" data-spark-wrap="BTC">
+          <div class="spark-tooltip" data-field="tooltip" hidden>
+            <span class="spark-tooltip__price"></span>
+            <span class="spark-tooltip__time"></span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad-BTC" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="spark-area" fill="url(#grad-BTC)" d="" />
+            <path class="spark-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="" />
+            <line class="spark-crosshair" x1="0" y1="0" x2="0" y2="84" hidden />
+            <circle class="spark-hover-dot" cx="0" cy="0" r="3" hidden />
+            <circle class="spark-end-dot" cx="0" cy="0" r="2.8" hidden />
+          </svg>
+        </div>
+
+        <div class="range-bar-wrap" aria-hidden="true">
+          <div class="range-track">
+            <div class="range-fill" data-field="range-fill"></div>
+            <div class="range-marker" data-field="range-marker"></div>
+          </div>
+        </div>
+
+        <dl class="metrics-row">
+          <div class="metric">
+            <dt>24H HIGH</dt>
+            <dd data-field="high">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H LOW</dt>
+            <dd data-field="low">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H VOL</dt>
+            <dd data-field="vol">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- ETH -->
+      <article class="asset-card" data-symbol="ETH" id="card-eth">
+        <div class="card-head">
+          <div class="asset-id">
+            <span class="asset-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+                <polygon points="12 3 6.2 12.2 12 15.6 17.8 12.2 12 3" />
+                <polyline points="6.2 14.3 12 21 17.8 14.3" />
+              </svg>
+            </span>
+            <div>
+              <div class="asset-symbol">ETH</div>
+              <div class="asset-name">Ethereum</div>
+            </div>
+          </div>
+          <span class="delta-pill" data-field="pct">—</span>
+        </div>
+
+        <div class="price-block">
+          <div class="price-value" data-field="price">—</div>
+          <div class="price-sub">
+            <span class="price-change" data-field="change">—</span>
+            <span class="price-tag">24H</span>
+          </div>
+        </div>
+
+        <div class="spark-wrap" data-spark-wrap="ETH">
+          <div class="spark-tooltip" data-field="tooltip" hidden>
+            <span class="spark-tooltip__price"></span>
+            <span class="spark-tooltip__time"></span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad-ETH" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="spark-area" fill="url(#grad-ETH)" d="" />
+            <path class="spark-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="" />
+            <line class="spark-crosshair" x1="0" y1="0" x2="0" y2="84" hidden />
+            <circle class="spark-hover-dot" cx="0" cy="0" r="3" hidden />
+            <circle class="spark-end-dot" cx="0" cy="0" r="2.8" hidden />
+          </svg>
+        </div>
+
+        <div class="range-bar-wrap" aria-hidden="true">
+          <div class="range-track">
+            <div class="range-fill" data-field="range-fill"></div>
+            <div class="range-marker" data-field="range-marker"></div>
+          </div>
+        </div>
+
+        <dl class="metrics-row">
+          <div class="metric">
+            <dt>24H HIGH</dt>
+            <dd data-field="high">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H LOW</dt>
+            <dd data-field="low">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H VOL</dt>
+            <dd data-field="vol">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- SOL -->
+      <article class="asset-card asset-card--featured" data-symbol="SOL" id="card-sol">
+        <div class="card-head">
+          <div class="asset-id">
+            <span class="asset-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 7.5h11.2l1.8-2H7.3l-1.8 2Z" />
+                <path d="M18.5 13H7.3l-1.8-2h11.2l1.8 2Z" />
+                <path d="M5.5 18.5h11.2l1.8-2H7.3l-1.8 2Z" />
+              </svg>
+            </span>
+            <div>
+              <div class="asset-symbol">SOL</div>
+              <div class="asset-name">Solana</div>
+            </div>
+          </div>
+          <span class="delta-pill" data-field="pct">—</span>
+        </div>
+
+        <div class="price-block">
+          <div class="price-value" data-field="price">—</div>
+          <div class="price-sub">
+            <span class="price-change" data-field="change">—</span>
+            <span class="price-tag">24H</span>
+          </div>
+        </div>
+
+        <div class="spark-wrap" data-spark-wrap="SOL">
+          <div class="spark-tooltip" data-field="tooltip" hidden>
+            <span class="spark-tooltip__price"></span>
+            <span class="spark-tooltip__time"></span>
+          </div>
+          <svg class="spark-svg" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad-SOL" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="spark-area" fill="url(#grad-SOL)" d="" />
+            <path class="spark-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="" />
+            <line class="spark-crosshair" x1="0" y1="0" x2="0" y2="84" hidden />
+            <circle class="spark-hover-dot" cx="0" cy="0" r="3" hidden />
+            <circle class="spark-end-dot" cx="0" cy="0" r="2.8" hidden />
+          </svg>
+        </div>
+
+        <div class="range-bar-wrap" aria-hidden="true">
+          <div class="range-track">
+            <div class="range-fill" data-field="range-fill"></div>
+            <div class="range-marker" data-field="range-marker"></div>
+          </div>
+        </div>
+
+        <dl class="metrics-row">
+          <div class="metric">
+            <dt>24H HIGH</dt>
+            <dd data-field="high">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H LOW</dt>
+            <dd data-field="low">—</dd>
+          </div>
+          <div class="metric">
+            <dt>24H VOL</dt>
+            <dd data-field="vol">—</dd>
+          </div>
+        </dl>
+      </article>
+    </main>
+
+    <footer class="statusbar">
+      <div class="statusbar__left">
+        <span id="feed-source">Feed: Connecting…</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span id="fx-readout">USD/CNY —</span>
+      </div>
+      <div class="statusbar__right">
+        <span class="kbd-hint">Keys: <kbd>U</kbd> USD/CNY · <kbd>Space</kbd> Pause</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <time id="last-updated">—</time>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
