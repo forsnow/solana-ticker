@@ -21,9 +21,6 @@ const state = {
 
 const statusBadgeEl = document.getElementById('connection-status');
 const statusLabelEl = document.getElementById('status-label');
-const feedSourceEl = document.getElementById('feed-source');
-const fxReadoutEl = document.getElementById('fx-readout');
-const lastUpdatedEl = document.getElementById('last-updated');
 const currencyBtns = Array.from(document.querySelectorAll('.currency-btn'));
 
 const cards = {};
@@ -215,9 +212,6 @@ function renderAll(flash = false) {
   for (const sym of SYMBOLS) {
     renderAsset(sym, flash);
   }
-  if (Number.isFinite(state.fxCny)) {
-    fxReadoutEl.textContent = `1 USD = ${state.fxCny.toFixed(2)} CNY`;
-  }
   updateDocumentTitle();
 }
 
@@ -227,10 +221,6 @@ function applyIncomingPayload(payload) {
   }
   if (payload.source) {
     state.source = payload.source;
-    feedSourceEl.textContent = `Feed: ${payload.source}`;
-  }
-  if (payload.updatedAt) {
-    lastUpdatedEl.textContent = `Updated ${formatClock(payload.updatedAt)}`;
   }
 
   if (payload.type === 'snapshot' && Array.isArray(payload.assets)) {
