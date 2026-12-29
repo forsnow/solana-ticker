@@ -201,16 +201,10 @@ function renderAsset(sym, flash = false) {
 }
 
 function updateDocumentTitle() {
-  const sol = state.assets.SOL?.price;
   const btc = state.assets.BTC?.price;
-  const eth = state.assets.ETH?.price;
-  if (!Number.isFinite(sol) || !Number.isFinite(btc)) return;
+  if (!Number.isFinite(btc)) return;
 
-  const prefix = currencySymbol();
-  const s = (sol * fxFactor()).toFixed(2);
-  const b = Math.round(btc * fxFactor()).toLocaleString('en-US');
-  const e = Number.isFinite(eth) ? Math.round(eth * fxFactor()).toLocaleString('en-US') : '';
-  document.title = `SOL ${prefix}${s} · BTC ${prefix}${b}${e ? ` · ETH ${prefix}${e}` : ''}`;
+  document.title = `BTC ${formatPrice(btc, 'BTC')}`;
 }
 
 function renderAll(flash = false) {
