@@ -204,7 +204,11 @@ function updateDocumentTitle() {
   const btc = state.assets.BTC?.price;
   if (!Number.isFinite(btc)) return;
 
-  document.title = `BTC ${formatPrice(btc, 'BTC')}`;
+  const usd = btc.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  document.title = `BTC $${usd}`;
 }
 
 function renderAll(flash = false) {
