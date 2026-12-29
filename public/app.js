@@ -3,7 +3,6 @@ const SYMBOLS = ['BTC', 'ETH', 'SOL'];
 const state = {
   currency: 'USD',
   fxCny: 7.0,
-  paused: false,
   source: 'Connecting',
   assets: {
     BTC: null,
@@ -25,7 +24,6 @@ const statusLabelEl = document.getElementById('status-label');
 const feedSourceEl = document.getElementById('feed-source');
 const fxReadoutEl = document.getElementById('fx-readout');
 const lastUpdatedEl = document.getElementById('last-updated');
-const pauseBtnEl = document.getElementById('pause-toggle');
 const currencyBtns = Array.from(document.querySelectorAll('.currency-btn'));
 
 const cards = {};
@@ -226,8 +224,6 @@ function renderAll(flash = false) {
 }
 
 function applyIncomingPayload(payload) {
-  if (state.paused) return;
-
   if (payload.fx?.CNY) {
     state.fxCny = payload.fx.CNY;
   }
@@ -322,31 +318,6 @@ for (const btn of currencyBtns) {
   btn.addEventListener('click', () => setCurrency(btn.dataset.currency));
 }
 
-// Pause / Resume live stream updates
-function togglePause() {
-  state.paused = !state.paused;
-  pauseBtnEl.classList.toggle('is-paused', state.paused);
-  pauseBtnEl.setAttribute('aria-label', state.paused ? 'Resume live updates' : 'Pause live updates');
-  if (state.paused) {
-    setStatus('paused', 'PAUSED');
-  } else {
-    setStatus('live', 'LIVE');
-    fetchSnapshot();
-  }
-}
-
-pauseBtnEl.addEventListener('click', togglePause);
-
-window.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key === 'u' || e.key === 'U') {
-    setCurrency(state.currency === 'USD' ? 'CNY' : 'USD');
-  } else if (e.code === 'Space') {
-    e.preventDefault();
-    togglePause();
-  }
-});
-
 // Networking: fast initial JSON snapshot + live SSE stream with resilient reconnect
 async function fetchSnapshot() {
   try {
@@ -355,7 +326,7 @@ async function fetchSnapshot() {
     const data = await res.json();
     applyIncomingPayload(data);
   } catch {
-    if (!state.paused) setStatus('error', 'OFFLINE');
+    setStatus('error', 'OFFLINE');
   }
 }
 
@@ -378,7 +349,7 @@ function connectStream() {
   };
 
   es.onerror = () => {
-    if (!state.paused) setStatus('error', 'RECONNECTING');
+    setStatus('error', 'RECONNECTING');
     es.close();
     state.eventSource = null;
     if (!state.reconnectTimer) {
