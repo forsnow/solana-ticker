@@ -404,6 +404,10 @@ body {
   overflow: visible;
 }
 
+.spark-svg [hidden] {
+  display: none;
+}
+
 .spark-crosshair {
   stroke: rgba(255, 255, 255, 0.24);
   stroke-width: 1;
